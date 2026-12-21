@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<title>소극장 초대장</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#503221,#160f0d 62%);color:#fae6c3;min-height:100svh;display:grid;place-items:center;font:16px/1.6 'Malgun Gothic',sans-serif;word-break:keep-all}
+main{width:min(90%,440px);text-align:center}i{display:block;width:136px;height:136px;margin:auto;border-radius:50%;background:radial-gradient(circle,#21170f 0 3%,#efbf77 4% 17%,#673f20 18% 19%,#e4aa56 20% 25%,transparent 26%),repeating-radial-gradient(#0003 0 1px,transparent 1px 3px),conic-gradient(#090a0c,#544639,#070708,#100e0f,#262226,#0b0909,#594431,#0b0a09,#090a0c);box-shadow:0 0 0 2px #62462b,0 8px 17px #0007}
+h1{font:26px/1.5 serif;margin:26px auto 10px}p{color:#dec4a5;margin:0}progress{accent-color:#eeba76;width:min(90%,300px);height:12px}button{padding:12px 22px;border:0;margin:12px auto;background:#ffda97;border-radius:12px;font:inherit;cursor:pointer}iframe{position:fixed;inset:0;width:100%;height:100%;border:none;background:#160f0d}
+</style></head>
+<body><main><i></i><h1>초대장을 확인하고 있어요</h1><p role="status"></p><progress value="0" max="7"></progress><br><button hidden>다시 열기</button></main>
+<script>
+const get=s=>document.querySelector(s),title=get('h1'),msg=get('p'),progress=get('progress');
+let valid=false,done=0;
+async function openRoom(){
+ const token=location.hash.slice(1);
+ if(!/^[A-Za-z0-9_-]{43}$/.test(token))throw Error('missing');
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ async function read(name){
+  const res=await fetch('./'+name+'.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!res.ok)throw Error('network');
+  const bytes=new Uint8Array(await res.arrayBuffer());
+  const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(name)},key,bytes.subarray(12));
+  progress.value=++done;return buf
+ }
+ const doc=new TextDecoder().decode(await read('t8room'));valid=true;
+ title.textContent='김광석, 그날들';document.title=title.textContent+' · 열네 곡의 소극장';
+ const chunks=[];
+ let next=0;
+ async function load(){
+  while(next<6){
+   const i=next++;chunks[i]=await read('t8a'+i);
+   msg.textContent='음반을 준비하고 있어요　'+(done-1)+' / 6'
+  }
+ }
+ msg.textContent='음반을 준비하고 있어요';
+ await Promise.all([load(),load()]);
+ const src=URL.createObjectURL(new Blob(chunks,{type:'audio/mp4'}));
+ chunks.length=0;
+ const frame=document.createElement('iframe');
+ frame.title=document.title;frame.allow='autoplay; fullscreen';frame.referrerPolicy='no-referrer';
+ frame.src=URL.createObjectURL(new Blob([doc.replace('@@BLOB@@',src)],{type:'text/html;charset=utf-8'}));
+ frame.onload=()=>get('main').hidden=true;document.body.appendChild(frame)
+}
+window.onhashchange=()=>location.reload();
+openRoom().catch(e=>{
+ progress.hidden=true;
+ if(!valid&&(e.name==='OperationError'||e.message==='missing')){
+ title.textContent='초대 링크로 열어 주세요';msg.textContent='주소 뒤의 #부터 마지막 글자까지 모두 필요해요.'
+ }else{
+ title.textContent='잠시 후 다시 열어 주세요';msg.textContent='인터넷 연결을 확인해 주세요.';get('button').hidden=false;get('button').onclick=()=>location.reload()
+ }
+})
+</script></body></html>
