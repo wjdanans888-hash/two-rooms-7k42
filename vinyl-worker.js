@@ -15,7 +15,9 @@ self.addEventListener('fetch',e=>{
   const prior=await cache.match(u.href);
   if(prior&&u.href!==entry)return prior;
   try{
-   const fresh=await fetch(r,{signal:AbortSignal.timeout(4200)});
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),7000);
+   const fresh=await fetch(r,{cache:'no-cache',signal:controller.signal}).finally(()=>clearTimeout(timer));
    if(fresh.ok){await cache.put(u.href,fresh.clone()).catch(()=>{});return fresh}
    if(!prior)return fresh
   }catch{}
