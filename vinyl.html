@@ -1,54 +1,265 @@
-<!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<title>소극장 초대장</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#271813">
+<meta name="apple-mobile-web-app-title" content="그날들">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="vinyl.webmanifest">
+<link rel="apple-touch-icon" href="lp180.png">
+<link rel="icon" href="lp192.png">
+<title>그날들 소극장</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#503221,#160f0d 62%);color:#fae6c3;min-height:100svh;display:grid;place-items:center;font:16px/1.6 'Malgun Gothic',sans-serif;word-break:keep-all}
-main{width:min(90%,440px);text-align:center}i{display:block;width:136px;height:136px;margin:auto;border-radius:50%;background:radial-gradient(circle,#21170f 0 3%,#efbf77 4% 17%,#673f20 18% 19%,#e4aa56 20% 25%,transparent 26%),repeating-radial-gradient(#0003 0 1px,transparent 1px 3px),conic-gradient(#090a0c,#544639,#070708,#100e0f,#262226,#0b0909,#594431,#0b0a09,#090a0c);box-shadow:0 0 0 2px #62462b,0 8px 17px #0007}
-h1{font:26px/1.5 serif;margin:26px auto 10px}p{color:#dec4a5;margin:0}progress{accent-color:#eeba76;width:min(90%,300px);height:12px}button{padding:12px 22px;border:0;margin:12px auto;background:#ffda97;border-radius:12px;font:inherit;cursor:pointer}iframe{position:fixed;inset:0;width:100%;height:100%;border:none;background:#160f0d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#62391f,#1e130f 64%,#120d0b);color:#fff1d6;min-height:100svh;display:grid;place-items:center;font:17px/1.58 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+main{width:min(90%,440px);text-align:center;padding:24px 0}img{width:122px;border-radius:25%;box-shadow:0 7px 24px #1006}h1,h2{font:bold 25px/1.42 Georgia,serif;letter-spacing:-.045em;margin:16px 0 10px}
+p{color:#e3cbb0;margin:6px 0}progress{accent-color:#eda949;width:min(90%,300px);height:12px}
+button,input{font:inherit;border:1px solid #ad8655;border-radius:11px;background:#35241a;color:#ffebcf;padding:10px 14px;min-height:48px;margin:5px 0;width:100%}
+button{font-weight:700;cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus{outline:3px solid #ffc966}
+.primary{background:linear-gradient(#ffe2a3,#ecb465);color:#321e0f;border-color:#f9ce8e}
+button:disabled{opacity:.62}input{background:#180e0b}iframe{position:fixed;inset:0;width:100%;height:100%;border:none;background:#160f0d}
+dialog{background:linear-gradient(135deg,#38241a,#181310);color:#ffedd0;width:min(94vw,465px);border:1px solid #c9985d;border-radius:20px;padding:0 20px 18px;box-shadow:0 15px 60px #0009;max-height:92svh;overscroll-behavior:contain}
+dialog::backdrop{background:#0f0805bb;backdrop-filter:blur(5px)}
+header{display:flex;gap:12px;align-items:center;position:sticky;top:0;background:#322118;padding:14px 20px;margin:0 -20px 10px;border-bottom:1px solid #c79b6559;z-index:2}
+header img{width:46px}h2{font-size:22px;margin:0;flex:1}#close{width:auto;margin:0;padding:5px 10px;background:transparent;font-size:16px;min-height:44px}
+ol{list-style:none;counter-reset:step;margin:12px 0;padding:0}li{counter-increment:step;padding:5px 0 8px 38px;position:relative}li:before{content:counter(step);display:grid;place-items:center;width:28px;height:28px;position:absolute;left:0;top:6px;border-radius:50%;background:#f1c988;color:#2b1408;font-weight:bold}
+b{color:#ffcf82}small{display:block;color:#ddc5a5;margin:8px 0;font-size:15px}
+#notice{color:#a9edce}#notice:empty{display:none}.dim{color:#c6ab8b;font-size:15px}
+:root{
+ --top-floor:0px;--bottom-floor:0px;--side-floor:0px;
+ --system-top:env(safe-area-inset-top,0px);--system-bottom:env(safe-area-inset-bottom,0px);
+ --system-left:env(safe-area-inset-left,0px);--system-right:env(safe-area-inset-right,0px);
+ --safe-t:max(var(--system-top),var(--top-floor));
+ --safe-b:max(var(--system-bottom),var(--bottom-floor));
+ --safe-l:max(var(--system-left),var(--side-floor));--safe-r:max(var(--system-right),var(--side-floor));
+}
+@media (max-width:600px) and (orientation:portrait),(pointer:coarse) and (orientation:portrait){
+ :root{--top-floor:36px;--bottom-floor:16px}
+}
+@media (max-height:540px) and (orientation:landscape),(pointer:coarse) and (orientation:landscape){
+ :root{--top-floor:26px;--bottom-floor:14px;--side-floor:36px}
+}
+@media (display-mode:standalone) and (max-width:600px) and (orientation:portrait){
+ :root{--top-floor:48px;--bottom-floor:20px}
+}
+dialog{
+ margin:auto;inset:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+ max-height:calc(100svh - var(--safe-t) - var(--safe-b) - 24px);
+ max-width:calc(100vw - var(--safe-l) - var(--safe-r) - 24px);
+}
+
+
+body{padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);background-color:#1b100c}
+body:has(iframe){background:#180f0b}
+iframe{inset:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);width:calc(100% - var(--safe-l) - var(--safe-r));height:calc(100% - var(--safe-t) - var(--safe-b))}
+@media(max-width:370px){header{gap:8px}h2{font-size:18px}header img{width:33px}dialog{padding-inline:15px}header{margin-inline:-15px;padding-inline:15px}}
 </style></head>
-<body><main><i></i><h1>초대장을 확인하고 있어요</h1><p role="status"></p><progress value="0" max="7"></progress><br><button hidden>다시 열기</button></main>
+<body>
+<main id="main"><img src="lp192.png" alt=""><h1>초대장을 확인하고 있어요</h1><p id="status" role="status"></p>
+<progress value="0" max="7"></progress>
+<form hidden id="unlock"><input type="password" id="invite" required aria-label="전체 초대 주소" placeholder="받은 초대 주소를 붙여 넣으세요" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary">음악방 열기</button></form>
+<button hidden id="retry">다시 열기</button></main>
+<dialog id="help" aria-labelledby="heading">
+<header><img src="lp180.png" alt=""><h2 id="heading">홈 화면에 추가</h2><button id="close">닫기</button></header>
+<div id="steps"></div>
+<button hidden id="copy" class="primary">초대 주소 복사</button><input id="manual" hidden readonly aria-label="복사할 초대 주소">
+<button hidden id="store" class="primary">이 기기에 저장</button>
+<button hidden id="prompt" class="primary">앱 설치</button>
+<p id="notice" role="status"></p>
+<button hidden id="forget">저장한 음악방 지우기</button>
+</dialog>
 <script>
-const get=s=>document.querySelector(s),title=get('h1'),msg=get('p'),progress=get('progress');
-let valid=false,done=0;
-async function openRoom(){
- const token=location.hash.slice(1);
- if(!/^[A-Za-z0-9_-]{43}$/.test(token))throw Error('missing');
- const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
- async function read(name){
-  const res=await fetch('./'+name+'.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
-  if(!res.ok)throw Error('network');
-  const bytes=new Uint8Array(await res.arrayBuffer());
-  const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(name)},key,bytes.subarray(12));
-  progress.value=++done;return buf
+'use strict';
+const $=id=>document.getElementById(id),heading=document.querySelector('h1'),meter=document.querySelector('progress'),statusLine=$('status');
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const kakao=/KAKAOTALK/i.test(ua),samsung=/SamsungBrowser/i.test(ua);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const assets='theatre-audio-v1',files=['t8room','t8a0','t8a1','t8a2','t8a3','t8a4','t8a5'];
+const home=new URL('vinyl.html',location.href).href;
+const path=name=>new URL(name+'.bin',home).href;
+let access=null,provided='',saved=false,busy=false,promptEvent=null,installed=standalone,launchButton=null,canWork=false;
+const worker='serviceWorker' in navigator?navigator.serviceWorker.register('./vinyl-worker.js',{scope:'./vinyl.html'}).then(()=>navigator.serviceWorker.ready).then(()=>{canWork=true;return true}).catch(()=>false):Promise.resolve(false);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;availability()});
+window.addEventListener('appinstalled',()=>{installed=true;promptEvent=null;availability();$('notice').textContent='설치가 끝났어요. 홈 화면이나 앱 목록에서 그날들을 찾아보세요.'});
+function availability(){
+ $('prompt').hidden=installed||ios||kakao||!saved||!(promptEvent||typeof navigator.install==='function');
+}
+function dbkey(mode,value){
+ return new Promise((resolve,reject)=>{
+  const open=indexedDB.open('theatre-vinyl-keys',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('entry');
+  open.onerror=()=>reject(open.error);open.onblocked=()=>reject(Error('busy'));
+  open.onsuccess=()=>{
+   const db=open.result,tx=db.transaction('entry',mode==='get'?'readonly':'readwrite'),table=tx.objectStore('entry');
+   const op=mode==='put'?table.put(value,home):mode==='get'?table.get(home):table.delete(home);
+   tx.oncomplete=()=>{db.close();resolve(op.result)};tx.onabort=()=>{db.close();reject(tx.error)}
+  }
+ })
+}
+async function decode(key,name,res){
+ if(!res.ok)throw Error('network');
+ const bytes=new Uint8Array(await res.arrayBuffer());
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(name)},key,bytes.subarray(12))
+}
+async function read(key,name){
+ let res=await window.caches?.match(path(name),{cacheName:assets}).catch(()=>null);
+ if(!res)res=await fetch(path(name),{credentials:'omit',referrerPolicy:'no-referrer'});
+ const data=await decode(key,name,res);meter.value++;return data
+}
+function setButton(){
+ if(!launchButton)return;
+ launchButton.textContent=standalone?(saved?'기기 저장 관리':'기기에 저장'):(saved?'홈 화면 추가 안내':'홈 화면에 추가');
+}
+function guide(){
+ const copyable=Boolean(provided),needsInstall=!installed;
+ $('heading').textContent=installed?'음악방 보관':'홈 화면에 추가';
+ $('store').hidden=kakao||saved;
+ $('forget').hidden=kakao||!saved;
+ $('copy').hidden=!copyable||(!kakao&&!ios&&saved);
+ $('copy').className=kakao?'primary':'';
+ $('manual').hidden=true;availability();
+ const browser=ios?'사파리(Safari)를':'크롬(Chrome)을';
+ const intro='<p>지금 이 화면에서도 바로 들을 수 있어요.</p>';
+ const small='<small>저장하면 이 기기를 쓰는 다른 사람도 들을 수 있어요. 공용 기기에서는 저장하지 마세요.</small>';
+ const note='<small>처음 열 때 초대장을 요청하면 카톡에서 받은 주소 전체를 한 번 붙여 넣으세요.</small>';
+ const steps=arr=>'<ol>'+arr.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
+ let body='';
+ if(kakao){
+  body=intro+steps(['아래 <b>초대 주소 복사</b>를 눌러요.',browser+' 열어 주소창에 붙여 넣고 이동해요.','음악방에서 <b>홈 화면에 추가</b>를 다시 눌러요.'])+'<small>카톡 메뉴에 ‘다른 브라우저로 열기’가 보이면 그 메뉴를 이용해도 돼요.</small>';
+ }else{
+  const details=[];
+  if(saved)body+='<p>이 기기에 음악방을 저장했어요. 인터넷 없이도 들을 수 있어요.</p>';
+  else details.push('내 휴대폰이라면 아래 <b>이 기기에 저장</b>을 눌러요. 음원과 초대 정보를 보관해요. 약 67MB가 필요해요.');
+  if(needsInstall){
+   if(ios){
+    details.push('사파리(Safari)에서 <b><svg width="20" height="22" viewBox="0 0 20 24" style="vertical-align:middle" aria-hidden="true"><path d="M6 9H2V22H18V9H14 M10 15V2M5 7L10 2L15 7" fill="none" stroke="currentColor" stroke-width="2"/></svg> 공유</b>를 누르고 <b>홈 화면에 추가</b>를 선택해요.','<b>웹 앱으로 열기</b>가 보이면 켜고 <b>추가</b>를 누르세요.');
+   }else if(samsung){
+    details.push('삼성 인터넷 메뉴 <b>☰</b>에서 <b>현재 페이지 추가 → 홈 화면</b>을 선택하세요.');
+   }else{
+    details.push('아래에 <b>앱 설치</b>가 나타나면 눌러요. 안 보이면 Chrome 메뉴 <b>⋮</b>에서 <b>설치 및 바로가기 만들기</b> 또는 <b>홈 화면에 추가</b>를 찾으세요.','<b>설치</b> 또는 <b>추가</b>를 눌러 마쳐요.');
+   }
+  }
+  body+=steps(details)+(saved?'':small)+(needsInstall?note:'');
+  if(ios&&!installed)body+='<small>아이폰은 설치한 앱에서 기기 저장을 한 번 더 해야 할 수 있어요.</small>';
+  if(saved)body+='<small>브라우저 데이터나 저장 공간을 정리하면 다시 저장해야 할 수 있어요.</small>';
  }
- const doc=new TextDecoder().decode(await read('t8room'));valid=true;
- title.textContent='김광석, 그날들';document.title=title.textContent+' · 열네 곡의 소극장';
- const chunks=[];
- let next=0;
- async function load(){
-  while(next<6){
-   const i=next++;chunks[i]=await read('t8a'+i);
-   msg.textContent='음반을 준비하고 있어요　'+(done-1)+' / 6'
+ $('steps').innerHTML=body;
+}
+function showGuide(){guide();if(!busy)$('notice').textContent='';$('help').showModal();$('help').scrollTop=0}
+$('close').onclick=()=>$('help').close();
+$('copy').onclick=async()=>{
+ if(!provided)return;
+ const url=home+'#'+provided;
+ try{await navigator.clipboard.writeText(url);$('notice').textContent='복사했어요. 브라우저 주소창에 붙여 넣으세요.'}
+ catch{$('manual').hidden=false;$('manual').value=url;$('manual').select();$('notice').textContent='선택된 주소를 길게 눌러 복사해 주세요.'}
+};
+$('prompt').onclick=async()=>{
+ const evt=promptEvent;promptEvent=null;
+ try{
+  if(evt){await evt.prompt();await evt.userChoice}
+  else if(navigator.install)await navigator.install()
+ }catch{$('notice').textContent='브라우저 메뉴에서 홈 화면에 추가할 수 있어요.'}
+ availability()
+};
+$('store').onclick=async()=>{
+ if(!access||busy)return;
+ busy=true;$('store').disabled=true;$('notice').textContent='저장할 공간을 확인하고 있어요.';
+ try{
+  const ok=await Promise.race([worker,new Promise(resolve=>setTimeout(()=>resolve(false),10000))]);
+  if(!ok||!window.caches)throw Error('worker');
+  const bucket=await caches.open(assets);
+  for(let i=0;i<files.length;i++){
+   const name=files[i],url=path(name);$('notice').textContent='내 기기에 저장하는 중　'+(i+1)+' / 7';
+   const r=await fetch(url,{cache:'force-cache',credentials:'omit',referrerPolicy:'no-referrer'});
+   await decode(access,name,r.clone());await bucket.put(url,r)
+  }
+  await dbkey('put',access);saved=true;setButton();guide();
+  $('notice').textContent=installed?'저장했어요.':$('prompt').hidden?'이제 위 안내에 따라 홈 화면에 추가해 주세요.':'이제 앱 설치를 누르세요.'
+ }catch{
+  if(!saved&&window.caches)await caches.delete(assets).catch(()=>{});
+  $('notice').textContent='저장하지 못했어요. 일반 브라우저에서 인터넷 연결과 여유 공간을 확인해 주세요. 지금 음악은 계속 들을 수 있어요.'
+ }finally{busy=false;$('store').disabled=false}
+};
+$('forget').onclick=async()=>{
+ if(!confirm('이 기기의 음악방 저장본과 초대 정보를 지울까요? 다시 들으려면 초대 주소가 필요해요.'))return;
+ try{await dbkey('delete');saved=false;setButton();guide();await caches.delete(assets);$('notice').textContent='이 기기의 저장본을 지웠어요. 지금 음악은 계속 들을 수 있어요.'}catch{$('notice').textContent='저장 정보를 지우지 못했어요.'}
+};
+function attach(frame){
+ const d=frame.contentDocument;if(!d?.querySelector('header'))return;
+ const style=d.createElement('style');style.textContent='#homeHelp{color:#241607;background:#f4d199;font-weight:bold;border:1px solid #ffe1a8;min-height:40px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:20px;padding:0 14px;text-shadow:none}#homeHelp:before{content:"＋";font:700 19px sans-serif} @media(max-width:1230px){#homeHelp{margin:9px auto 0;min-height:40px;font-size:17px}body.land #homeHelp{display:none}}';d.head.append(style);
+ launchButton=d.createElement('button');launchButton.id='homeHelp';launchButton.onclick=showGuide;
+ style.textContent+='@media(min-width:851px) and (max-height:550px){.spread{width:min(96vw,800px);grid-template-columns:37% 58%}} @media(max-width:850px) and (max-height:710px){.intro h1{font-size:48px}.intro div{display:none}main{gap:9px;padding-top:56px}#homeHelp{margin-top:5px}}';
+ style.textContent+=`@media (orientation:landscape) and (max-height:540px) and (min-width:540px){
+ body:not(.land) main{justify-content:flex-start;gap:8px;padding-top:62px;padding-bottom:20px}
+ body:not(.land) header{padding:9px 2vw}
+ body:not(.land) .intro{display:flex;align-items:center;justify-content:center;gap:14px}
+ body:not(.land) .intro h1{font-size:40px}
+ body:not(.land) .intro div{display:none}
+ body:not(.land) #homeHelp{margin:0;min-height:36px;font-size:16px}
+ body:not(.land) .spread{display:grid;width:min(96%,920px);grid-template-columns:minmax(0,1fr) minmax(306px,1.04fr);gap:8px 14px;align-items:center}
+ body:not(.land) .player{display:contents}
+ body:not(.land) .styles{grid-area:1/1;margin:0}
+ body:not(.land) .styles button{font-size:16px;min-height:34px}
+ body:not(.land) #rack{grid-area:2/1}
+ body:not(.land) #record{width:100%}
+ body:not(.land) .slip{grid-area:1/2/3/3;margin:0;width:100%}
+ body:not(.land) .album{grid-area:3/1/4/3;width:340px;max-width:80vw;margin:28px auto 0}
+ body:not(.land) footer{position:relative;bottom:auto}
+ body:not(.land) .transport button{font-size:17px}
+ body:not(.land) .transport button svg{width:16px}
+ body:not(.land) .slip .row{gap:5px}
+ body:not(.land) .volume button{min-width:36px}
+ body:not(.land) #mute{min-width:67px;font-size:16px}
+ body:not(.land) #pct{min-width:34px;font-size:15px}
+ body:not(.land) #songname{font-size:17px}
+ body:not(.land) #timer,body:not(.land) #list{font-size:15px}
+}
+@media (orientation:landscape) and (max-height:440px) and (min-width:660px){
+ body:not(.land) main{padding-top:8px}
+ body:not(.land) .intro{height:40px}
+ body:not(.land) .intro h1{font-size:34px}
+ body:not(.land) .intro{gap:7px;transform:translateX(-4vw)}
+ body:not(.land) .intro #homeHelp{font-size:15px;min-height:36px;padding-inline:10px}
+ body:not(.land) #about{font-size:14px;gap:3px}
+ body:not(.land) header button{font-size:14px;padding:0 7px}
+ body:not(.land) header{pointer-events:none}
+ body:not(.land) header button{pointer-events:auto}
+}
+`;
+ const move=()=>{const mini=frame.contentWindow.innerWidth<=1230;(mini?d.querySelector(".intro"):d.querySelector("header div")).appendChild(launchButton)};
+ move();frame.contentWindow.matchMedia('(max-width:1230px)').addEventListener('change',move);
+ setButton();$('main').hidden=true
+}
+async function enterRoom(token){
+ let unlocked=false;
+ try{
+  meter.value=0;meter.hidden=false;$('unlock').hidden=true;$('retry').hidden=true;heading.textContent='초대장을 확인하고 있어요';statusLine.textContent='';
+  const existing=await dbkey('get').catch(()=>null);
+  saved=!!existing;
+  if(saved)try{saved=(await Promise.all(files.map(name=>caches.match(path(name),{cacheName:assets})))).every(Boolean)}catch{saved=false}
+  if(token){
+   if(!/^[A-Za-z0-9_-]{43}$/.test(token))throw Error('missing');
+   access=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+  }else if(existing)access=existing;
+  else throw Error('missing');
+  const doc=new TextDecoder().decode(await read(access,'t8room'));unlocked=true;provided=token;
+  heading.textContent='김광석, 그날들';document.title=heading.textContent+' · 열네 곡의 소극장';
+  const chunks=[];let next=0;
+  async function load(){while(next<6){const i=next++;chunks[i]=await read(access,'t8a'+i);statusLine.textContent='음반을 준비하고 있어요　'+(meter.value-1)+' / 6'}}
+  statusLine.textContent='음반을 준비하고 있어요';await Promise.all([load(),load()]);
+  const src=URL.createObjectURL(new Blob(chunks,{type:'audio/mp4'}));chunks.length=0;
+  const frame=document.createElement('iframe');frame.title=document.title;frame.allow='autoplay; fullscreen';frame.referrerPolicy='no-referrer';
+  frame.onload=()=>attach(frame);frame.src=URL.createObjectURL(new Blob([doc.replace('@@BLOB@@',src)],{type:'text/html;charset=utf-8'}));document.body.appendChild(frame)
+ }catch(e){
+  meter.hidden=true;
+  if(!unlocked&&(e.name==='OperationError'||e.message==='missing')){
+   heading.textContent='초대 링크로 열어 주세요';statusLine.textContent='카톡에서 받은 주소를 끝까지 복사한 뒤 아래에 붙여 넣어 주세요.';$('unlock').hidden=false
+  }else{
+   heading.textContent='잠시 후 다시 열어 주세요';statusLine.textContent='인터넷 연결을 확인해 주세요.';$('retry').hidden=false;$('retry').onclick=()=>enterRoom(token)
   }
  }
- msg.textContent='음반을 준비하고 있어요';
- await Promise.all([load(),load()]);
- const src=URL.createObjectURL(new Blob(chunks,{type:'audio/mp4'}));
- chunks.length=0;
- const frame=document.createElement('iframe');
- frame.title=document.title;frame.allow='autoplay; fullscreen';frame.referrerPolicy='no-referrer';
- frame.src=URL.createObjectURL(new Blob([doc.replace('@@BLOB@@',src)],{type:'text/html;charset=utf-8'}));
- frame.onload=()=>get('main').hidden=true;document.body.appendChild(frame)
 }
-window.onhashchange=()=>location.reload();
-openRoom().catch(e=>{
- progress.hidden=true;
- if(!valid&&(e.name==='OperationError'||e.message==='missing')){
- title.textContent='초대 링크로 열어 주세요';msg.textContent='주소 뒤의 #부터 마지막 글자까지 모두 필요해요.'
- }else{
- title.textContent='잠시 후 다시 열어 주세요';msg.textContent='인터넷 연결을 확인해 주세요.';get('button').hidden=false;get('button').onclick=()=>location.reload()
- }
-})
+$('unlock').onsubmit=e=>{e.preventDefault();const value=$('invite').value.trim();$('invite').value='';if(!value.startsWith(home+'#')){statusLine.textContent='이 음악방의 초대 주소 전체를 붙여 넣어 주세요.';return}enterRoom(value.slice(home.length+1))};
+window.onhashchange=()=>location.reload();enterRoom(location.hash.slice(1));
+
 </script></body></html>

@@ -1,0 +1,24 @@
+'use strict';
+const shell='theatre-shell-v1',entry=new URL('vinyl.html',self.location.href).href;
+const assets=['vinyl.html','vinyl.webmanifest','lp180.png','lp192.png','lp512.png'].map(path=>new URL(path,self.location.href).href);
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(shell);
+ await cache.addAll(assets.map(url=>new Request(url,{cache:'reload',credentials:'omit'})));
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{
+ const r=e.request,u=new URL(r.url);u.hash='';u.search='';
+ if(r.method!=='GET'||!assets.includes(u.href))return;
+ e.respondWith((async()=>{
+  const cache=await caches.open(shell);
+  const prior=await cache.match(u.href);
+  if(prior&&u.href!==entry)return prior;
+  try{
+   const fresh=await fetch(r,{signal:AbortSignal.timeout(4200)});
+   if(fresh.ok){await cache.put(u.href,fresh.clone()).catch(()=>{});return fresh}
+   if(!prior)return fresh
+  }catch{}
+  return prior||Response.error()
+ })())
+})
