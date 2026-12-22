@@ -1,0 +1,229 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a0d15">
+<meta name="apple-mobile-web-app-title" content="이태원 OST">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="itaewon.webmanifest">
+<link rel="apple-touch-icon" href="itaewon180.png">
+<link rel="icon" href="itaewon-icon-192.png">
+<title>이태원 클라쓰 OST</title>
+<style>
+*{box-sizing:border-box}:host{margin:0;background:radial-gradient(ellipse at top,#483324,#101725 64%,#0a0d15);color:#fff1d6;min-height:100svh;display:grid;place-items:center;font:17px/1.58 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+main{width:min(90%,440px);text-align:center;padding:24px 0}img{width:122px;border-radius:25%;box-shadow:0 7px 24px #1006}h1,h2{font:bold 25px/1.42 Georgia,serif;letter-spacing:-.045em;margin:16px 0 10px}
+p{color:#e3cbb0;margin:6px 0}progress{accent-color:#eda949;width:min(90%,300px);height:12px}
+button,input{font:inherit;border:1px solid #ad8655;border-radius:11px;background:#35241a;color:#ffebcf;padding:10px 14px;min-height:48px;margin:5px 0;width:100%}
+button{font-weight:700;cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus{outline:3px solid #ffc966}
+.primary{background:linear-gradient(#ffe2a3,#ecb465);color:#321e0f;border-color:#f9ce8e}
+button:disabled{opacity:.62}input{background:#180e0b}
+:host{position:fixed;inset:0;box-sizing:border-box;overflow:auto;grid-template-columns:minmax(0,1fr);z-index:1000;color:#fff1d6;font:17px/1.58 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+:host(.ready){background:none;inset:auto;left:0;top:0;width:0;height:0;min-height:0;padding:0;overflow:visible}
+#alternatives{margin:14px auto;max-width:340px}
+dialog{background:linear-gradient(135deg,#38241a,#181310);color:#ffedd0;width:min(94vw,465px);border:1px solid #c9985d;border-radius:20px;padding:0 20px 18px;box-shadow:0 15px 60px #0009;max-height:92svh;overscroll-behavior:contain}
+dialog::backdrop{background:#0f0805bb;backdrop-filter:blur(5px)}
+header{display:flex;gap:12px;align-items:center;position:sticky;top:0;background:#322118;padding:14px 20px;margin:0 -20px 10px;border-bottom:1px solid #c79b6559;z-index:2}
+header img{width:46px}h2{font-size:22px;margin:0;flex:1}#close{width:auto;margin:0;padding:5px 10px;background:transparent;font-size:16px;min-height:44px}
+ol{list-style:none;counter-reset:step;margin:12px 0;padding:0}li{counter-increment:step;padding:5px 0 8px 38px;position:relative}li:before{content:counter(step);display:grid;place-items:center;width:28px;height:28px;position:absolute;left:0;top:6px;border-radius:50%;background:#f1c988;color:#2b1408;font-weight:bold}
+b{color:#ffcf82}small{display:block;color:#ddc5a5;margin:8px 0;font-size:15px}
+#notice{color:#a9edce}#notice:empty{display:none}.dim{color:#c6ab8b;font-size:15px}
+:host{
+ --top-floor:0px;--bottom-floor:0px;--side-floor:0px;
+ --system-top:env(safe-area-inset-top,0px);--system-bottom:env(safe-area-inset-bottom,0px);
+ --system-left:env(safe-area-inset-left,0px);--system-right:env(safe-area-inset-right,0px);
+ --safe-t:max(var(--system-top),var(--top-floor));
+ --safe-b:max(var(--system-bottom),var(--bottom-floor));
+ --safe-l:max(var(--system-left),var(--side-floor));--safe-r:max(var(--system-right),var(--side-floor));
+}
+@media (max-width:600px) and (orientation:portrait),(pointer:coarse) and (orientation:portrait){
+ :host{--top-floor:36px;--bottom-floor:16px}
+}
+@media (max-height:540px) and (orientation:landscape),(pointer:coarse) and (orientation:landscape){
+ :host{--top-floor:26px;--bottom-floor:14px;--side-floor:36px}
+}
+@media (display-mode:standalone) and (max-width:600px) and (orientation:portrait){
+ :host{--top-floor:48px;--bottom-floor:20px}
+}
+dialog{
+ margin:auto;inset:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+ max-height:calc(100svh - var(--safe-t) - var(--safe-b) - 24px);
+ max-width:calc(100vw - var(--safe-l) - var(--safe-r) - 24px);
+}
+
+
+:host{padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);background-color:#1b100c}
+@media(max-width:370px){header{gap:8px}h2{font-size:18px}header img{width:33px}dialog{padding-inline:15px}header{margin-inline:-15px;padding-inline:15px}}
+.chromeline{background:#f4f5f9;color:#26262b;border:2px solid #f9bc57;border-radius:10px;display:flex;align-items:center;font-size:16px;letter-spacing:-.4px;gap:10px;padding:12px 9px;margin-top:8px;line-height:1.38}.chromeline svg{flex:none}</style></head>
+<body>
+<main id="main"><img src="itaewon-icon-192.png" alt=""><h1>초대장을 확인하고 있어요</h1><p id="status" role="status"></p>
+<progress value="0" max="8"></progress>
+<form hidden id="unlock"><input type="password" id="invite" required aria-label="전체 초대 주소" placeholder="받은 초대 주소를 붙여 넣으세요" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary">음악방 열기</button></form>
+<section id="alternatives" hidden><button hidden id="retry" class="primary">다시 열기</button>
+<button hidden id="rescue">초대 주소 복사</button>
+<input id="urlfield" hidden readonly aria-label="복사할 초대 주소">
+<small id="tip" role="status"></small></section></main>
+<dialog id="help" aria-labelledby="heading">
+<header><img src="itaewon180.png" alt=""><h2 id="heading">홈 화면에 추가</h2><button id="close">닫기</button></header>
+<div id="steps"></div>
+<button hidden id="copy" class="primary">초대 주소 복사</button><input id="manual" hidden readonly aria-label="복사할 초대 주소">
+<button hidden id="store" class="primary">이 기기에 저장</button>
+<button hidden id="prompt" class="primary">앱 설치</button>
+<p id="notice" role="status"></p>
+<button hidden id="forget">저장한 음악방 지우기</button>
+</dialog>
+<script>
+setTimeout(function(){
+ var main=document.getElementById('main');
+ if(!main)return;
+ main.querySelector('h1').textContent='브라우저에서 열어 주세요';
+ document.getElementById('status').textContent='오른쪽 아래 ⋮ 메뉴에서 다른 브라우저로 열기를 선택해 주세요.';
+ document.querySelector('progress').hidden=true;
+ document.getElementById('alternatives').hidden=false;
+ var btn=document.getElementById('retry');btn.hidden=false;btn.onclick=function(){location.reload()};
+},9000);
+</script>
+<script>
+(()=>{
+'use strict';
+const shell=document.createElement('div'),root=shell.attachShadow({mode:'open'});
+document.body.prepend(shell);
+root.append(document.querySelector('style'),document.getElementById('main'),document.getElementById('help'));
+const $=id=>root.getElementById(id),heading=root.querySelector('h1'),meter=root.querySelector('progress'),statusLine=$('status');
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const kakao=/KAKAOTALK/i.test(ua),samsung=/SamsungBrowser/i.test(ua);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const assets='itaewon-data-3',files=["itaewon0", "itaewon1", "itaewon2", "itaewon3", "itaewon4", "itaewon5", "itaewon6", "itaewon7"];
+const home=new URL('itaewon.html',location.href).href;
+const path=name=>new URL(name+'.bin',home).href;
+let access=null,provided='',saved=false,busy=false,promptEvent=null,installed=standalone,launchButton=null,canWork=false;
+let currentToken='',stall=0;
+function recover(){
+ if(shell.classList.contains('ready'))return;
+ $('alternatives').hidden=false;$('retry').hidden=false;
+ $('rescue').hidden=!currentToken;
+ $('tip').textContent=kakao?'카톡 오른쪽 아래 ⋮ 메뉴에서 다른 브라우저로 열기를 선택해 주세요.':'계속 열리지 않으면 초대 주소를 크롬이나 사파리 주소창에 붙여 넣어 주세요.';
+}
+function watch(){clearTimeout(stall);stall=setTimeout(recover,11500)}
+$('retry').onclick=()=>{const dest=new URL(location.href);dest.searchParams.set('refresh',Date.now());dest.hash=currentToken;location.replace(dest.href)};
+$('rescue').onclick=async()=>{
+ const url=home+'#'+currentToken;
+ try{await navigator.clipboard.writeText(url);$('tip').textContent='복사했어요. 크롬이나 사파리 주소창에 붙여 넣으세요.'}
+ catch{$('urlfield').hidden=false;$('urlfield').value=url;$('urlfield').select();$('tip').textContent='주소를 길게 눌러 복사하세요.'}
+};
+function timed(task,ms){
+ let timer;return Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),ms)})]).finally(()=>clearTimeout(timer))
+}
+const worker=Promise.resolve().then(async()=>{
+ if(!('serviceWorker' in navigator))return false;
+ await navigator.serviceWorker.register('./itaewon-worker.js',{scope:'./itaewon.html',updateViaCache:'none'});
+ await navigator.serviceWorker.ready;return true
+}).catch(()=>false);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;availability()});
+window.addEventListener('appinstalled',()=>{installed=true;promptEvent=null;availability();$('notice').textContent='설치가 끝났어요. 홈 화면이나 앱 목록에서 이태원 OST을 찾아보세요.'});
+function availability(){
+ $('prompt').hidden=installed||ios||kakao||!saved||!promptEvent;
+}
+function dbkey(mode,value){
+ return new Promise((resolve,reject)=>{
+  const open=indexedDB.open('key-itaewon-3',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('entry');
+  open.onerror=()=>reject(open.error);open.onblocked=()=>reject(Error('busy'));
+  open.onsuccess=()=>{
+   const db=open.result,tx=db.transaction('entry',mode==='get'?'readonly':'readwrite'),table=tx.objectStore('entry');
+   const op=mode==='put'?table.put(value,home):mode==='get'?table.get(home):table.delete(home);
+   tx.oncomplete=()=>{db.close();resolve(op.result)};tx.onabort=()=>{db.close();reject(tx.error)}
+  }
+ })
+}
+async function decode(key,name,res){
+ if(!res.ok)throw Error('network');
+ const bytes=new Uint8Array(await res.arrayBuffer());
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(name)},key,bytes.subarray(12))
+}
+async function read(key,name){
+ let res=null;
+ if(saved)try{res=await timed(caches.match(path(name),{cacheName:assets}),2500)}catch{}
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),50000);
+ try{
+  if(!res)res=await fetch(path(name),{credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});
+  const data=await decode(key,name,res);meter.value++;watch();return data
+ }finally{clearTimeout(timeout)}
+}
+async function saveRoof(report){
+ if(!access||busy)throw Error('busy');
+ busy=true;
+ try{
+  if(!await timed(worker,13000))throw Error('worker');
+  const bucket=await caches.open(assets);
+  for(let i=0;i<files.length;i++){
+   const name=files[i],url=path(name);report('이 기기에 저장 중　'+(i+1)+' / '+files.length);
+   const r=await timed(fetch(url,{cache:'force-cache',credentials:'omit',referrerPolicy:'no-referrer'}),50000);
+   await decode(access,name,r.clone());await bucket.put(url,r)
+  }
+  await dbkey('put',access);saved=true
+ }catch(e){if(!saved&&window.caches)await caches.delete(assets).catch(()=>{});throw e}finally{busy=false}
+}
+function mount(doc,audioURL){
+ const page=document.createElement('template');
+ page.innerHTML=doc.replace('@@BLOB@@',audioURL);
+ const fragment=page.content,scripts=Array.from(fragment.querySelectorAll('script:not([type])'));
+ if(!scripts.length||!fragment.querySelector('#play')||!fragment.querySelector('#reels'))throw Error('template');
+ for(const el of scripts)el.remove();
+ for(const style of fragment.querySelectorAll('style'))document.head.append(style);
+ fragment.querySelectorAll('title,meta,link').forEach(e=>e.remove());
+ document.body.classList.add('off','nophoto');
+ document.body.append(fragment);
+ window.roofAccess=Object.freeze({address:home+(provided?'#'+provided:''),canCopy:!!provided,install:()=>promptEvent,saved:()=>saved,save:saveRoof,clear:async()=>{await dbkey('delete');saved=false;await caches.delete(assets)}});
+ for(const source of scripts){
+  const script=document.createElement('script');
+  script.textContent='(function(roofAccess){\n'+source.textContent+'\n})(window.roofAccess);';
+  document.body.append(script);script.remove();
+ }
+ delete window.roofAccess;
+ if(!document.getElementById('play').onclick||!document.querySelector('#dt b')?.textContent)throw Error('room');
+ clearTimeout(stall);$('main').hidden=true;shell.classList.add('ready');
+}
+async function enterRoom(token){
+ let unlocked=false;
+ try{
+  meter.value=0;meter.hidden=false;$('unlock').hidden=true;$('retry').hidden=true;heading.textContent='초대장을 확인하고 있어요';statusLine.textContent='';
+  currentToken=/^[A-Za-z0-9_-]{43}$/.test(token)?token:'';watch();
+  const existing=await timed(dbkey('get'),2500).catch(()=>null);
+  saved=!!existing;
+  if(saved)try{saved=(await timed(Promise.all(files.map(name=>caches.match(path(name),{cacheName:assets}))),3200)).every(Boolean)}catch{saved=false}
+  if(token){
+   if(!/^[A-Za-z0-9_-]{43}$/.test(token))throw Error('missing');
+   access=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+  }else if(existing)access=existing;
+  else throw Error('missing');
+  const parts=[];
+  for(let i=0;i<files.length;i+=i===0?1:2){
+   const batch=await Promise.all(files.slice(i,i+(i===0?1:2)).map(async name=>new Blob([await read(access,name)])));
+   parts.push(...batch);unlocked=true;provided=token;heading.textContent='이태원 클라쓰 OST';document.title=heading.textContent;
+   statusLine.textContent='옥상에 불을 켜고 있어요　'+parts.length+' / '+files.length
+  }
+  const bundle=new Blob(parts);parts.length=0;
+  const n=new DataView(await bundle.slice(0,4).arrayBuffer()).getUint32(0);
+  const doc=await bundle.slice(4,4+n).text();
+  const src=URL.createObjectURL(bundle.slice(4+n,bundle.size,'audio/mp4'));
+  statusLine.textContent='열고 있어요';await new Promise(r=>setTimeout(r,20));
+  mount(doc,src)
+ }catch(e){
+  clearTimeout(stall);meter.hidden=true;
+  if(unlocked){
+   document.getElementById('audio')?.pause();
+   for(const el of [...document.body.children])if(el!==shell&&el.tagName!=='SCRIPT')el.remove()
+  }
+  if(!unlocked&&(e.name==='OperationError'||e.message==='missing')){
+   heading.textContent='초대 링크로 열어 주세요';statusLine.textContent='카톡에서 받은 주소를 끝까지 복사한 뒤 아래에 붙여 넣어 주세요.';$('unlock').hidden=false
+  }else{
+   heading.textContent='음악방을 열지 못했어요';statusLine.textContent=meter.value===8?'크롬이나 사파리에서 다시 열어 보세요.':'인터넷 연결을 확인한 뒤 다시 눌러 주세요.';recover()
+  }
+ }
+}
+$('unlock').onsubmit=e=>{e.preventDefault();const value=$('invite').value.trim();$('invite').value='';try{const u=new URL(value);if(u.origin!==location.origin||u.pathname!==location.pathname||!u.hash)throw Error();enterRoom(u.hash.slice(1))}catch{statusLine.textContent='받은 초대 주소를 끝까지 붙여 넣어 주세요.'}};
+window.onhashchange=()=>location.reload();enterRoom(location.hash.slice(1));
+
+})();
+</script></body></html>
