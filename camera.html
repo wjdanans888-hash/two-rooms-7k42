@@ -1,37 +1,298 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>초대장</title>
-<style>*{box-sizing:border-box}body{margin:0;color:#f8f1de;font:17px/1.55 'Malgun Gothic',sans-serif;word-break:keep-all;background:radial-gradient(ellipse at 20% 10%,#283338,transparent 60%),#0b1117;min-height:100dvh;display:grid;place-items:center}main{width:min(1100px,91vw);margin:5vh auto}h1{font-size:clamp(26px,4.2vw,49px);letter-spacing:-.06em;margin:6px 0}small{letter-spacing:.12em;font-size:14px;color:#e9b97a}p{margin:6px 0 24px;color:#bac4c9}section{display:grid;gap:20px;grid-template-columns:1fr 1fr}button{font:inherit;cursor:pointer;background:#141f28;color:#fcf7e9;border:1px solid #ffffff26;border-radius:20px;overflow:hidden;text-align:left;padding:0;box-shadow:0 20px 40px #080c1255}img{width:100%;aspect-ratio:1.76;object-fit:cover;display:block}b,span{display:block;margin:14px 20px 0}b{font-size:clamp(21px,2.15vw,30px);letter-spacing:-.055em}span{margin:6px 20px 22px;color:#ccd6db;font-size:16px}button:hover,button:focus-visible{border-color:#ffbc55}button:disabled{opacity:.55}button b:after{content:'↗';float:right;color:#efb05b}#msg{color:#efbe70;min-height:1.6em;margin:18px 0 0}#return{font-size:15px;padding:6px 16px;border-radius:12px;margin:3px 0}#reader{position:fixed;inset:0;background:#0d1421;display:grid;grid-template-rows:44px 1fr;justify-items:center}iframe{width:100%;height:100%;border:none}#reader[hidden],main[hidden]{display:none}@media(max-width:680px){section{grid-template-columns:1fr;gap:13px}main{margin:3vh auto}img{aspect-ratio:2.5}b{margin:9px 15px 0}span{margin:2px 15px 12px;font-size:14px}p{font-size:15px;margin-bottom:14px}}.cover{position:relative;isolation:isolate}.record{position:absolute;inset:7% auto auto 50%;transform:translateX(-50%) rotate(-12deg);height:86%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:2px 8px 12px #130a04aa,inset 0 0 0 3px #111,inset 0 0 0 4px #ffffff26;background:repeating-radial-gradient(circle,#00000040 0 1px,transparent 1px 3px),repeating-conic-gradient(from 9deg,#121112 0deg,#0c0c0e 30deg,#494644 53deg,#121112 86deg,#171514 121deg,#323133 140deg,#121112 180deg)}.record em{width:43%;aspect-ratio:1;border:4px double #8b4922;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:space-around;color:#7d3018;font-size:clamp(12px,1.25vw,18px);background:radial-gradient(circle,#08080b 0 5%,#bf914b 5% 6%,#ffdc92 6% 100%);font-style:normal;font-weight:900;line-height:1.16;box-shadow:0 0 0 6px #09080a}.record strong{font-size:1.24em;letter-spacing:-.04em}
-@media(prefers-reduced-motion:no-preference){button:hover .record,button:focus-visible .record{animation:spin 6s infinite linear}@keyframes spin{to{transform:translateX(-50%) rotate(348deg)}}}</style></head>
-<body><main><div id="menu"></div><div id="msg" role="status">초대 링크 확인 중…</div></main><div id="reader" hidden><button id="return">← 작품 선택으로</button></div>
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d1421">
+<meta name="apple-mobile-web-app-title" content="카메라 실습실">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="camera.webmanifest">
+<link rel="apple-touch-icon" href="camera180.png">
+<link rel="icon" href="camera192.png">
+<title>캡틴 AI 유튜브 카메라 연출 실습실</title>
+<style>
+*{box-sizing:border-box}:host{margin:0;background:radial-gradient(ellipse at top,#253b51,#131d2f 64%,#0c1421);color:#fff1d6;min-height:100svh;display:grid;place-items:center;font:17px/1.58 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+main{width:min(90%,440px);text-align:center;padding:24px 0}img{width:122px;border-radius:25%;box-shadow:0 7px 24px #1006}h1,h2{font:bold 25px/1.42 Georgia,serif;letter-spacing:-.045em;margin:16px 0 10px}
+p{color:#e3cbb0;margin:6px 0}progress{accent-color:#eda949;width:min(90%,300px);height:12px}
+button,input{font:inherit;border:1px solid #ad8655;border-radius:11px;background:#35241a;color:#ffebcf;padding:10px 14px;min-height:48px;margin:5px 0;width:100%}
+button{font-weight:700;cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus{outline:3px solid #ffc966}
+.primary{background:linear-gradient(#ffe2a3,#ecb465);color:#321e0f;border-color:#f9ce8e}
+button:disabled{opacity:.62}input{background:#180e0b}
+:host{position:fixed;inset:0;box-sizing:border-box;overflow:auto;grid-template-columns:minmax(0,1fr);z-index:1000;color:#fff1d6;font:17px/1.58 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+:host(.ready){background:none;inset:auto;left:0;top:0;width:0;height:0;min-height:0;padding:0;overflow:visible}
+#alternatives{margin:14px auto;max-width:340px}
+dialog{background:linear-gradient(135deg,#22354b,#0c1421);color:#ffedd0;width:min(94vw,465px);border:1px solid #c9985d;border-radius:20px;padding:0 20px 18px;box-shadow:0 15px 60px #0009;max-height:92svh;overscroll-behavior:contain}
+dialog::backdrop{background:#0f0805bb;backdrop-filter:blur(5px)}
+header{display:flex;gap:12px;align-items:center;position:sticky;top:0;background:#162537;padding:14px 20px;margin:0 -20px 10px;border-bottom:1px solid #c79b6559;z-index:2}
+header img{width:46px}h2{font-size:22px;margin:0;flex:1}#close{width:auto;margin:0;padding:5px 10px;background:transparent;font-size:16px;min-height:44px}
+ol{list-style:none;counter-reset:step;margin:12px 0;padding:0}li{counter-increment:step;padding:5px 0 8px 38px;position:relative}li:before{content:counter(step);display:grid;place-items:center;width:28px;height:28px;position:absolute;left:0;top:6px;border-radius:50%;background:#f1c988;color:#2b1408;font-weight:bold}
+b{color:#ffcf82}small{display:block;color:#ddc5a5;margin:8px 0;font-size:15px}
+#notice{color:#a9edce}#notice:empty{display:none}.dim{color:#c6ab8b;font-size:15px}
+:host{
+ --top-floor:0px;--bottom-floor:0px;--side-floor:0px;
+ --system-top:env(safe-area-inset-top,0px);--system-bottom:env(safe-area-inset-bottom,0px);
+ --system-left:env(safe-area-inset-left,0px);--system-right:env(safe-area-inset-right,0px);
+ --safe-t:max(var(--system-top),var(--top-floor));
+ --safe-b:max(var(--system-bottom),var(--bottom-floor));
+ --safe-l:max(var(--system-left),var(--side-floor));--safe-r:max(var(--system-right),var(--side-floor));
+}
+@media (max-width:600px) and (orientation:portrait),(pointer:coarse) and (orientation:portrait){
+ :host{--top-floor:36px;--bottom-floor:16px}
+}
+@media (max-height:540px) and (orientation:landscape),(pointer:coarse) and (orientation:landscape){
+ :host{--top-floor:26px;--bottom-floor:14px;--side-floor:36px}
+}
+@media (display-mode:standalone) and (max-width:600px) and (orientation:portrait){
+ :host{--top-floor:48px;--bottom-floor:20px}
+}
+dialog{
+ margin:auto;inset:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+ max-height:calc(100svh - var(--safe-t) - var(--safe-b) - 24px);
+ max-width:calc(100vw - var(--safe-l) - var(--safe-r) - 24px);
+}
+
+
+:host{padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);background-color:#1b100c}
+@media(max-width:370px){header{gap:8px}h2{font-size:18px}header img{width:33px}dialog{padding-inline:15px}header{margin-inline:-15px;padding-inline:15px}}
+.chromeline{background:#f4f5f9;color:#26262b;border:2px solid #f9bc57;border-radius:10px;display:flex;align-items:center;font-size:16px;letter-spacing:-.4px;gap:10px;padding:12px 9px;margin-top:8px;line-height:1.38}.chromeline svg{flex:none}</style></head>
+<body>
+<main id="main"><img src="camera192.png" alt=""><h1>초대장을 확인하고 있어요</h1><p id="status" role="status"></p>
+<progress value="0" max="2"></progress>
+<form hidden id="unlock"><input type="password" id="invite" required aria-label="전체 초대 주소" placeholder="받은 초대 주소를 붙여 넣으세요" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary">실습실 열기</button></form>
+<section id="alternatives" hidden><button hidden id="retry" class="primary">다시 열기</button>
+<button hidden id="rescue">초대 주소 복사</button>
+<input id="urlfield" hidden readonly aria-label="복사할 초대 주소">
+<small id="tip" role="status"></small></section></main>
+<dialog id="help" aria-labelledby="heading">
+<header><img src="camera180.png" alt=""><h2 id="heading">홈 화면에 추가</h2><button id="close">닫기</button></header>
+<div id="steps"></div>
+<button hidden id="copy" class="primary">초대 주소 복사</button><input id="manual" hidden readonly aria-label="복사할 초대 주소">
+<button hidden id="store" class="primary">이 기기에 저장</button>
+<button hidden id="prompt" class="primary">앱 설치</button>
+<p id="notice" role="status"></p>
+<button hidden id="forget">저장한 실습실 지우기</button>
+</dialog>
 <script>
-const $=id=>document.getElementById(id),main=document.querySelector('main'),reader=$('reader');
-let access,objectURL=null;
-async function read(key,file){
- const response=await fetch('./'+file+'.bin',{referrerPolicy:'no-referrer',credentials:'omit'});
- if(!response.ok)throw new Error('offline');
- const bytes=new Uint8Array(await response.arrayBuffer());
- return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(file)},key,bytes.subarray(12))
+setTimeout(function(){
+ var main=document.getElementById('main');
+ if(!main)return;
+ main.querySelector('h1').textContent='브라우저에서 열어 주세요';
+ document.getElementById('status').textContent='오른쪽 아래 ⋮ 메뉴에서 다른 브라우저로 열기를 선택해 주세요.';
+ document.querySelector('progress').hidden=true;
+ document.getElementById('alternatives').hidden=false;
+ var btn=document.getElementById('retry');btn.hidden=false;btn.onclick=function(){location.reload()};
+},9000);
+</script>
+<script>
+(()=>{
+'use strict';
+const shell=document.createElement('div'),root=shell.attachShadow({mode:'open'});
+document.body.prepend(shell);
+root.append(document.querySelector('style'),document.getElementById('main'),document.getElementById('help'));
+const $=id=>root.getElementById(id),heading=root.querySelector('h1'),meter=root.querySelector('progress'),statusLine=$('status');
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const kakao=/KAKAOTALK/i.test(ua),samsung=/SamsungBrowser/i.test(ua);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const assets='camera-data-1',files=["lens0", "lens1"];
+const home=new URL('camera.html',location.href).href;
+const path=name=>new URL(name+'.bin',home).href;
+let access=null,provided='',saved=false,busy=false,promptEvent=null,installed=standalone,launchButton=null,canWork=false;
+let currentToken='',stall=0;
+function recover(){
+ if(shell.classList.contains('ready'))return;
+ $('alternatives').hidden=false;$('retry').hidden=false;
+ $('rescue').hidden=!currentToken;
+ $('tip').textContent=kakao?'카톡 오른쪽 아래 ⋮ 메뉴에서 다른 브라우저로 열기를 선택해 주세요.':'계속 열리지 않으면 초대 주소를 크롬이나 사파리 주소창에 붙여 넣어 주세요.';
 }
-function home(){reader.querySelector('iframe')?.remove();if(objectURL)URL.revokeObjectURL(objectURL);objectURL=null;reader.hidden=true;main.hidden=false;$('msg').textContent=''}
-async function launch(n){
- const controls=[...document.querySelectorAll('section button')];controls.forEach(b=>b.disabled=true);
- try{
- const parts=[];
- const total=n===1?4:2;
- for(let k=0;k<total;k++){$('msg').textContent='작품을 여는 중　'+(k+1)+' / '+total;parts.push(await read(access,'p'+n+k))}
- objectURL=URL.createObjectURL(new Blob(parts,{type:'text/html;charset=utf-8'}));const panel=document.createElement('iframe');panel.title=controls[n-1].querySelector('b').textContent;panel.setAttribute('allow','autoplay; fullscreen');panel.referrerPolicy='no-referrer';panel.src=objectURL;reader.appendChild(panel);reader.hidden=false;main.hidden=true;history.pushState({open:1},'')
- }catch{$('msg').textContent='불러오지 못했어요. 네트워크를 확인하고 다시 눌러 주세요.'}
- finally{controls.forEach(b=>b.disabled=false)}
+function watch(){clearTimeout(stall);stall=setTimeout(recover,11500)}
+$('retry').onclick=()=>{const dest=new URL(location.href);dest.searchParams.set('refresh',Date.now());dest.hash=currentToken;location.replace(dest.href)};
+$('rescue').onclick=async()=>{
+ const url=home+'#'+currentToken;
+ try{await navigator.clipboard.writeText(url);$('tip').textContent='복사했어요. 크롬이나 사파리 주소창에 붙여 넣으세요.'}
+ catch{$('urlfield').hidden=false;$('urlfield').value=url;$('urlfield').select();$('tip').textContent='주소를 길게 눌러 복사하세요.'}
+};
+function timed(task,ms){
+ let timer;return Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),ms)})]).finally(()=>clearTimeout(timer))
 }
-$('return').onclick=()=>history.back();window.onpopstate=home;
-window.onhashchange=()=>location.reload();
-(async()=>{
+const worker=Promise.resolve().then(async()=>{
+ if(!('serviceWorker' in navigator))return false;
+ await navigator.serviceWorker.register('./camera-worker.js',{scope:'./camera.html',updateViaCache:'none'});
+ await navigator.serviceWorker.ready;return true
+}).catch(()=>false);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;availability()});
+window.addEventListener('appinstalled',()=>{installed=true;promptEvent=null;availability();$('notice').textContent='설치가 끝났어요. 홈 화면이나 앱 목록에서 카메라 실습실을 찾아보세요.'});
+function availability(){
+ $('prompt').hidden=installed||ios||kakao||!saved||!promptEvent;
+}
+function dbkey(mode,value){
+ return new Promise((resolve,reject)=>{
+  const open=indexedDB.open('key-camera',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('entry');
+  open.onerror=()=>reject(open.error);open.onblocked=()=>reject(Error('busy'));
+  open.onsuccess=()=>{
+   const db=open.result,tx=db.transaction('entry',mode==='get'?'readonly':'readwrite'),table=tx.objectStore('entry');
+   const op=mode==='put'?table.put(value,home):mode==='get'?table.get(home):table.delete(home);
+   tx.oncomplete=()=>{db.close();resolve(op.result)};tx.onabort=()=>{db.close();reject(tx.error)}
+  }
+ })
+}
+async function decode(key,name,res){
+ if(!res.ok)throw Error('network');
+ const bytes=new Uint8Array(await res.arrayBuffer());
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(name)},key,bytes.subarray(12))
+}
+async function read(key,name){
+ let res=null;
+ if(saved)try{res=await timed(caches.match(path(name),{cacheName:assets}),2500)}catch{}
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),50000);
  try{
- let token=location.hash.slice(1);
- if(!/^[a-zA-Z0-9_-]{43}$/.test(token))throw Error();
- let raw=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
- access=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
- const page=new TextDecoder().decode(await read(access,'intro'));
- $('menu').innerHTML=page;$('msg').textContent='';document.title='캡틴의 초대장';Array.from(document.querySelectorAll('section button')).forEach((b,i)=>b.onclick=()=>launch(i+1));await launch(2)
- }catch(e){$('menu').innerHTML='<h1>초대 링크로 열어 주세요.</h1>';$('msg').textContent=e.message==='offline'?'인터넷 연결을 확인해 주세요.':'초대받은 주소 끝부분까지 모두 복사해 주세요.'}
-})()
+  if(!res)res=await fetch(path(name),{credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});
+  const data=await decode(key,name,res);meter.value++;watch();return data
+ }finally{clearTimeout(timeout)}
+}
+function setButton(){
+ if(!launchButton)return;
+ launchButton.textContent=standalone?(saved?'기기 저장 관리':'기기에 저장'):('홈 화면에 추가');
+}
+function guide(){
+ const copyable=Boolean(provided),needsInstall=!installed;
+ $('heading').textContent=installed?'실습실 보관':'홈 화면에 추가';
+ $('store').hidden=kakao||saved;
+ $('forget').hidden=kakao||!saved;
+ $('copy').hidden=!copyable||(!kakao&&!ios&&saved);
+ $('copy').className=kakao?'primary':'';
+ $('manual').hidden=true;availability();
+ const browser=ios?'사파리(Safari)를':'크롬(Chrome)을';
+ const intro='<p>지금 이 화면에서도 바로 실습할 수 있어요.</p>';
+ const small='<small>저장하면 이 기기를 쓰는 다른 사람도 열 수 있어요. 공용 기기에서는 저장하지 마세요.</small>';
+ const note='<small>처음 열 때 초대장을 요청하면 카톡에서 받은 주소 전체를 한 번 붙여 넣으세요.</small>';
+ const steps=arr=>'<ol>'+arr.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
+ let body='';
+ if(kakao){
+  body=intro+steps(['아래 <b>초대 주소 복사</b>를 눌러요.',browser+' 열어 주소창에 붙여 넣고 이동해요.','실습실에서 <b>홈 화면에 추가</b>를 다시 눌러요.'])+'<small>카톡 메뉴에 ‘다른 브라우저로 열기’가 보이면 그 메뉴를 이용해도 돼요.</small>';
+ }else{
+  const details=[];
+  if(saved)body+='<p>이 기기에 실습실을 저장했어요. 인터넷 없이도 실습할 수 있어요.</p>';
+  else details.push('내 휴대폰이라면 아래 <b>이 기기에 저장</b>을 눌러요. 실습 자료와 초대 정보를 보관해요. 약 20MB가 필요해요.');
+  if(needsInstall){
+   if(ios){
+    details.push('사파리(Safari)에서 <b><svg width="20" height="22" viewBox="0 0 20 24" style="vertical-align:middle" aria-hidden="true"><path d="M6 9H2V22H18V9H14 M10 15V2M5 7L10 2L15 7" fill="none" stroke="currentColor" stroke-width="2"/></svg> 공유</b>를 누르고 <b>홈 화면에 추가</b>를 선택해요.','<b>웹 앱으로 열기</b>가 보이면 켜고 <b>추가</b>를 누르세요.');
+   }else if(samsung){
+    details.push('삼성 인터넷 메뉴 <b>☰</b>에서 <b>현재 페이지 추가 → 홈 화면</b>을 선택하세요.');
+   }else{
+    details.push('크롬 주소창 오른쪽 위 <b>⋮</b>를 누르세요.','메뉴를 아래로 내려 이 항목을 누르세요.<span class="chromeline"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9"><path d="M13 4H6v13h12v-5M3 20h18M18 2v8m-4-4 4 4 4-4"/></svg>설치 및 바로가기 만들기</span>','<b>설치</b>를 누르고 확인하세요. 홈 화면이나 앱 목록에 전용 아이콘이 생겨요.');
+   }
+  }
+  body+=steps(details)+(saved?'':small)+(needsInstall?note:'');
+  if(ios&&!installed)body+='<small>아이폰은 설치한 앱에서 기기 저장을 한 번 더 해야 할 수 있어요.</small>';
+  if(saved)body+='<small>브라우저 데이터나 저장 공간을 정리하면 다시 저장해야 할 수 있어요.</small>';
+ }
+ $('steps').innerHTML=body;
+}
+function showGuide(){guide();if(!busy)$('notice').textContent='';$('help').showModal();$('help').scrollTop=0}
+$('close').onclick=()=>$('help').close();
+$('copy').onclick=async()=>{
+ if(!provided)return;
+ const url=home+'#'+provided;
+ try{await navigator.clipboard.writeText(url);$('notice').textContent='복사했어요. 브라우저 주소창에 붙여 넣으세요.'}
+ catch{$('manual').hidden=false;$('manual').value=url;$('manual').select();$('notice').textContent='선택된 주소를 길게 눌러 복사해 주세요.'}
+};
+$('prompt').onclick=async()=>{
+ const evt=promptEvent;promptEvent=null;
+ try{
+  if(evt){await evt.prompt();await evt.userChoice}
+  else if(navigator.install)await navigator.install()
+ }catch{$('notice').textContent='브라우저 메뉴에서 홈 화면에 추가할 수 있어요.'}
+ availability()
+};
+$('store').onclick=async()=>{
+ if(!access||busy)return;
+ busy=true;$('store').disabled=true;$('notice').textContent='저장할 공간을 확인하고 있어요.';
+ try{
+  const ok=await Promise.race([worker,new Promise(resolve=>setTimeout(()=>resolve(false),10000))]);
+  if(!ok||!window.caches)throw Error('worker');
+  const bucket=await caches.open(assets);
+  for(let i=0;i<files.length;i++){
+   const name=files[i],url=path(name);$('notice').textContent='내 기기에 저장하는 중　'+(i+1)+' / 2';
+   const r=await fetch(url,{cache:'force-cache',credentials:'omit',referrerPolicy:'no-referrer'});
+   await decode(access,name,r.clone());await bucket.put(url,r)
+  }
+  await dbkey('put',access);saved=true;setButton();guide();
+  $('notice').textContent=installed?'저장했어요.':$('prompt').hidden?'이제 위 안내에 따라 홈 화면에 추가해 주세요.':'앱 설치를 누르거나 위의 브라우저 메뉴를 이용하세요.'
+ }catch{
+  if(!saved&&window.caches)await caches.delete(assets).catch(()=>{});
+  $('notice').textContent='저장하지 못했어요. 일반 브라우저에서 인터넷 연결과 여유 공간을 확인해 주세요. 지금 실습은 계속할 수 있어요.'
+ }finally{busy=false;$('store').disabled=false}
+};
+$('forget').onclick=async()=>{
+ if(!confirm('이 기기의 실습실 저장본과 초대 정보를 지울까요? 다시 열려면 초대 주소가 필요해요.'))return;
+ try{await dbkey('delete');saved=false;setButton();guide();await caches.delete(assets);$('notice').textContent='이 기기의 저장본을 지웠어요. 지금 실습은 계속할 수 있어요.'}catch{$('notice').textContent='저장 정보를 지우지 못했어요.'}
+};
+function attach(){
+  launchButton=document.createElement('button');launchButton.id='homeHelp';launchButton.onclick=showGuide;
+  const style=document.createElement('style');style.textContent='#homeHelp:before{content:"＋ ";font-weight:700}';document.head.append(style);
+  document.querySelector("main header").append(launchButton);
+  setButton()
+ }
+function mount(doc,audioURL){
+ const page=document.createElement('template');
+ page.innerHTML=doc.replace('@@BLOB@@',audioURL);
+ const fragment=page.content,scripts=Array.from(fragment.querySelectorAll('script'));
+ if(!scripts.length||!fragment.querySelector('#toggle')||!fragment.querySelector('#view0'))throw Error('template');
+ for(const el of scripts)el.remove();
+ for(const style of fragment.querySelectorAll('style'))document.head.append(style);
+ fragment.querySelectorAll('title,meta,link').forEach(e=>e.remove());
+ document.body.append(fragment);
+ for(const source of scripts){
+  const script=document.createElement('script');
+  script.textContent='(function(){\n'+source.textContent+'\n})();';
+  document.body.append(script);script.remove();
+ }
+ attach();
+ const toggle=document.getElementById('toggle');
+ if(!toggle.textContent||!document.getElementById('pick0').options.length)throw Error('camera');
+ clearTimeout(stall);$('main').hidden=true;shell.classList.add('ready');
+}
+async function enterRoom(token){
+ let unlocked=false;
+ try{
+  meter.value=0;meter.hidden=false;$('unlock').hidden=true;$('retry').hidden=true;heading.textContent='초대장을 확인하고 있어요';statusLine.textContent='';
+  currentToken=/^[A-Za-z0-9_-]{43}$/.test(token)?token:'';watch();
+  const existing=await timed(dbkey('get'),2500).catch(()=>null);
+  saved=!!existing;
+  if(saved)try{saved=(await timed(Promise.all(files.map(name=>caches.match(path(name),{cacheName:assets}))),3200)).every(Boolean)}catch{saved=false}
+  if(token){
+   if(!/^[A-Za-z0-9_-]{43}$/.test(token))throw Error('missing');
+   access=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+  }else if(existing)access=existing;
+  else throw Error('missing');
+  const parts=[];
+  for(let i=0;i<files.length;i++){
+   parts.push(new Blob([await read(access,files[i])]));
+   unlocked=true;provided=token;heading.textContent='캡틴 AI 유튜브 카메라 연출 실습실';document.title=heading.textContent;
+   statusLine.textContent='준비하고 있어요　'+(i+1)+' / '+files.length
+  }
+  const bundle=new Blob(parts);parts.length=0;
+  const n=new DataView(await bundle.slice(0,4).arrayBuffer()).getUint32(0);
+  const doc=await bundle.slice(4,4+n).text();
+  const src=URL.createObjectURL(bundle.slice(4+n,bundle.size,'audio/mp4'));
+  statusLine.textContent='열고 있어요';await new Promise(r=>setTimeout(r,20));
+  mount(doc,src)
+ }catch(e){
+  clearTimeout(stall);meter.hidden=true;
+  if(unlocked){
+   document.getElementById('audio')?.pause();
+   for(const el of [...document.body.children])if(el!==shell&&el.tagName!=='SCRIPT')el.remove()
+  }
+  if(!unlocked&&(e.name==='OperationError'||e.message==='missing')){
+   heading.textContent='초대 링크로 열어 주세요';statusLine.textContent='카톡에서 받은 주소를 끝까지 복사한 뒤 아래에 붙여 넣어 주세요.';$('unlock').hidden=false
+  }else{
+   heading.textContent='실습실을 열지 못했어요';statusLine.textContent=meter.value===2?'다른 브라우저에서도 열 수 있어요.':'인터넷 연결을 확인한 뒤 다시 눌러 주세요.';recover()
+  }
+ }
+}
+$('unlock').onsubmit=e=>{e.preventDefault();const value=$('invite').value.trim();$('invite').value='';try{const u=new URL(value);if(u.origin!==location.origin||u.pathname!==location.pathname||!u.hash)throw Error();enterRoom(u.hash.slice(1))}catch{statusLine.textContent='받은 초대 주소를 끝까지 붙여 넣어 주세요.'}};
+window.onhashchange=()=>location.reload();enterRoom(location.hash.slice(1));
+
+})();
 </script></body></html>

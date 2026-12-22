@@ -54,7 +54,7 @@ dialog{
 
 :host{padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);background-color:#1b100c}
 @media(max-width:370px){header{gap:8px}h2{font-size:18px}header img{width:33px}dialog{padding-inline:15px}header{margin-inline:-15px;padding-inline:15px}}
-</style></head>
+.chromeline{background:#f4f5f9;color:#26262b;border:2px solid #f9bc57;border-radius:10px;display:flex;align-items:center;font-size:16px;letter-spacing:-.4px;gap:10px;padding:12px 9px;margin-top:8px;line-height:1.38}.chromeline svg{flex:none}</style></head>
 <body>
 <main id="main"><img src="lp192.png" alt=""><h1>초대장을 확인하고 있어요</h1><p id="status" role="status"></p>
 <progress value="0" max="7"></progress>
@@ -122,7 +122,7 @@ const worker=Promise.resolve().then(async()=>{
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;availability()});
 window.addEventListener('appinstalled',()=>{installed=true;promptEvent=null;availability();$('notice').textContent='설치가 끝났어요. 홈 화면이나 앱 목록에서 그날들을 찾아보세요.'});
 function availability(){
- $('prompt').hidden=installed||ios||kakao||!saved||!(promptEvent||typeof navigator.install==='function');
+ $('prompt').hidden=installed||ios||kakao||!saved||!promptEvent;
 }
 function dbkey(mode,value){
  return new Promise((resolve,reject)=>{
@@ -152,7 +152,7 @@ async function read(key,name){
 }
 function setButton(){
  if(!launchButton)return;
- launchButton.textContent=standalone?(saved?'기기 저장 관리':'기기에 저장'):(saved?'홈 화면 추가 안내':'홈 화면에 추가');
+ launchButton.textContent=standalone?(saved?'기기 저장 관리':'기기에 저장'):('홈 화면에 추가');
 }
 function guide(){
  const copyable=Boolean(provided),needsInstall=!installed;
@@ -164,7 +164,7 @@ function guide(){
  $('manual').hidden=true;availability();
  const browser=ios?'사파리(Safari)를':'크롬(Chrome)을';
  const intro='<p>지금 이 화면에서도 바로 들을 수 있어요.</p>';
- const small='<small>저장하면 이 기기를 쓰는 다른 사람도 들을 수 있어요. 공용 기기에서는 저장하지 마세요.</small>';
+ const small='<small>저장하면 이 기기를 쓰는 다른 사람도 열 수 있어요. 공용 기기에서는 저장하지 마세요.</small>';
  const note='<small>처음 열 때 초대장을 요청하면 카톡에서 받은 주소 전체를 한 번 붙여 넣으세요.</small>';
  const steps=arr=>'<ol>'+arr.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
  let body='';
@@ -180,7 +180,7 @@ function guide(){
    }else if(samsung){
     details.push('삼성 인터넷 메뉴 <b>☰</b>에서 <b>현재 페이지 추가 → 홈 화면</b>을 선택하세요.');
    }else{
-    details.push('아래에 <b>앱 설치</b>가 나타나면 눌러요. 안 보이면 Chrome 메뉴 <b>⋮</b>에서 <b>설치 및 바로가기 만들기</b> 또는 <b>홈 화면에 추가</b>를 찾으세요.','<b>설치</b> 또는 <b>추가</b>를 눌러 마쳐요.');
+    details.push('크롬 주소창 오른쪽 위 <b>⋮</b>를 누르세요.','메뉴를 아래로 내려 이 항목을 누르세요.<span class="chromeline"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9"><path d="M13 4H6v13h12v-5M3 20h18M18 2v8m-4-4 4 4 4-4"/></svg>설치 및 바로가기 만들기</span>','<b>설치</b>를 누르고 확인하세요. 홈 화면이나 앱 목록에 전용 아이콘이 생겨요.');
    }
   }
   body+=steps(details)+(saved?'':small)+(needsInstall?note:'');
@@ -218,7 +218,7 @@ $('store').onclick=async()=>{
    await decode(access,name,r.clone());await bucket.put(url,r)
   }
   await dbkey('put',access);saved=true;setButton();guide();
-  $('notice').textContent=installed?'저장했어요.':$('prompt').hidden?'이제 위 안내에 따라 홈 화면에 추가해 주세요.':'이제 앱 설치를 누르세요.'
+  $('notice').textContent=installed?'저장했어요.':$('prompt').hidden?'이제 위 안내에 따라 홈 화면에 추가해 주세요.':'앱 설치를 누르거나 위의 브라우저 메뉴를 이용하세요.'
  }catch{
   if(!saved&&window.caches)await caches.delete(assets).catch(()=>{});
   $('notice').textContent='저장하지 못했어요. 일반 브라우저에서 인터넷 연결과 여유 공간을 확인해 주세요. 지금 음악은 계속 들을 수 있어요.'
@@ -360,7 +360,7 @@ async function enterRoom(token){
   }
  }
 }
-$('unlock').onsubmit=e=>{e.preventDefault();const value=$('invite').value.trim();$('invite').value='';if(!value.startsWith(home+'#')){statusLine.textContent='이 음악방의 초대 주소 전체를 붙여 넣어 주세요.';return}enterRoom(value.slice(home.length+1))};
+$('unlock').onsubmit=e=>{e.preventDefault();const value=$('invite').value.trim();$('invite').value='';try{const u=new URL(value);if(u.origin!==location.origin||u.pathname!==location.pathname||!u.hash)throw Error();enterRoom(u.hash.slice(1))}catch{statusLine.textContent='받은 초대 주소를 끝까지 붙여 넣어 주세요.'}};
 window.onhashchange=()=>location.reload();enterRoom(location.hash.slice(1));
 
 })();
